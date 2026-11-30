@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maze instruction study — five versions</title>
+<style>body{font:18px/1.5 system-ui;max-width:1050px;margin:40px auto;padding:20px;color:#202124}table{border-collapse:collapse;width:100%}td,th{padding:15px;border-bottom:1px solid #ccc;text-align:left}a{color:#125aaf;display:inline-block;margin-right:14px}.table-wrap{overflow-x:auto}</style></head>
+<body>
+<h1>Maze instruction study: five versions</h1>
+<p>Instructions → practice → two path examples with explanations → one confidence question → questionnaire.</p>
+<p>Researcher page: all five versions currently contain starter materials. Edit the condition files before collecting experimental data. Versions 1a and 1b share practice and examples.</p>
+<p>Preview links run in debug mode without submitting results. Participant links use the server settings in <code>src/magpie.config.js</code>. Send each participant their assigned link, not this page.</p>
+<div class="table-wrap"><table><thead><tr><th>Version</th><th>Instructions</th><th>Practice and examples</th><th>Links</th></tr></thead><tbody id="versions"></tbody></table></div>
+<script>
+['1a','1b','2a','2b','3'].forEach(id=>{
+ const row=document.createElement('tr');
+ ['Experiment '+id,'content/'+id+'/instructions.js',id==='1b'?'Shared with 1a':'content/'+id+'/'].forEach(value=>{const td=document.createElement('td');td.textContent=value;row.append(td)});
+ const td=document.createElement('td');
+ [['Preview','preview','1'],['Participant','mode','directLink']].forEach(([name,key,value])=>{
+  const a=document.createElement('a'),url=new URL('./',window.location.href);
+  url.searchParams.set('version',id);url.searchParams.set(key,value);a.href=url.href;a.textContent=name;a.setAttribute('aria-label',name+' experiment '+id);td.append(a);
+ });row.append(td);document.getElementById('versions').append(row);
+});
+</script>
+<noscript>Please enable JavaScript to display the version links.</noscript>
+</body></html>
