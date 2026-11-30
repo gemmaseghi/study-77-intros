@@ -1,7 +1,7 @@
 <template>
   <Screen>
     <div class="examples">
-      <h2>Choose a path and explain it to the next players</h2>
+      <h2>Select a path and explain your selection</h2>
       <p>Example {{ exampleIndex + 1 }} of {{ examples.length }}</p>
       <p>{{ example.prompt || defaultPrompt }}</p>
       <p>You will not receive feedback on these examples.</p>
@@ -24,7 +24,7 @@
         <button :disabled="!complete" @click="stage = 'explanation'">Explain this path</button>
       </div>
       <div v-else>
-        <p><label for="example-explanation">{{ example.explanationPrompt || 'Explain to the next players why the path you selected is optimal.' }}</label></p>
+        <p><label for="example-explanation">{{ example.explanationPrompt || 'Explain why the path you selected is optimal.' }}</label></p>
         <textarea id="example-explanation" v-model="explanation" rows="10"></textarea>
         <button :disabled="saving" @click="returnToPath">Change path</button>
         <button :disabled="!explanation.trim() || saving" @click="save">{{ exampleIndex < examples.length - 1 ? 'Next example' : 'Continue' }}</button>

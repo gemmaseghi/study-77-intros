@@ -6,7 +6,7 @@ export const summaryPrompt =
   "Please summarize all the rules of the game in bullet points.";
 
 export const dropdownIntroduction =
-  "For each item below, select the answer that best reflects your understanding of the rules. If you do not know, choose “I don’t know”.";
+  "For each item below, select the answer that best reflects your understanding of the rules. Please select an answer for every item. “I don't know” is a valid answer.";
 
 // Colours available in the start/finish dropdowns.
 export const colours = [
@@ -35,14 +35,12 @@ export const combinationColours = [
   "purple"
 ];
 
-// "additional" means an effect beyond the individual colour scores.
-// "total" means the combined score from one cell of each colour.
-export const combinationMeaning = "additional";
+// Recorded in the data; this label is not displayed to participants.
+export const combinationMeaning = "total";
 
 export const combinationIntroduction =
-  combinationMeaning === "additional"
-    ? "For the colour combinations below, report any ADDITIONAL point change caused by visiting both colours on the same path, beyond their individual effects. Do not include their individual point values or any extra-path-length penalty. Choose “No effect” if the combination itself adds no further change."
-    : "For the colour combinations below, report the TOTAL point change from visiting one cell of each colour on the same path, including any effect of the combination. Do not include any extra-path-length penalty. Choose “No effect” if the total change from the two colours is zero.";
+  "For each combination below, imagine taking a shortest path containing one cell of each of the two colours listed. What score would you get?";
+
 
 // Start and finish.
 export const colourOptions = [
@@ -132,7 +130,7 @@ export const pointOptions = [
   },
   {
     value: "no_effect",
-    label: "No effect"
+    label: "0 points"
   }
 ];
 
@@ -169,17 +167,11 @@ export const combinationQuestions = pairs.map(pair => ({
   first: pair[0],
   second: pair[1],
   label:
-    combinationMeaning === "additional"
-      ? "Visiting one " +
-        pair[0] +
-        " cell and one " +
-        pair[1] +
-        " cell on the same path causes this additional point change:"
-      : "Visiting one " +
-        pair[0] +
-        " cell and one " +
-        pair[1] +
-        " cell on the same path gives this total point change:"
+    "If you take a shortest path containing one " +
+    pair[0] +
+    " cell and one " +
+    pair[1] +
+    " cell, what score would you get?"
 }));
 
 // One open question for each experiment.

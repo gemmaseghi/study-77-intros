@@ -18,17 +18,17 @@
           cell and <label for="rule-end">finish at the</label>
           <select id="rule-end" v-model="answers.end_color"><option disabled value="">Select…</option><option v-for="o in colourOptions" :key="o.value" :value="o.value">{{ o.label }}</option></select> cell.
         </li>
-        <li><label for="rule-movement">Which type of movement is not allowed?</label>
+        <li><label for="rule-movement">Which kind of movement is not allowed?</label>
           <select id="rule-movement" v-model="answers.forbidden_moves"><option disabled value="">Select…</option><option v-for="o in movementOptions" :key="o.value" :value="o.value">{{ o.label }}</option></select>
         </li>
-        <li><label for="rule-visits">How many times can you visit the same cell at most?</label>
+        <li><label for="rule-visits">How many times can you visit the same cell?</label>
           <select id="rule-visits" v-model="answers.visit_limit"><option disabled value="">Select…</option><option v-for="o in visitOptions" :key="o.value" :value="o.value">{{ o.label }}</option></select>
         </li>
         <li><label for="rule-cost">Each cell beyond the shortest path costs you:</label>
           <select id="rule-cost" v-model="answers.extra_cell_cost"><option disabled value="">Select…</option><option v-for="o in costOptions" :key="o.value" :value="o.value">{{ o.label }}</option></select> points.
         </li>
         <li v-for="colour in singleColours" :key="colour">
-          <label :for="'rule-single-' + colour">Point change from stepping on a cell coloured {{ colour }}:</label>
+          <label :for="'rule-single-' + colour">Score change from stepping on {{ colour }}:</label>
           <select :id="'rule-single-' + colour" v-model="answers['single_' + colour]"><option disabled value="">Select…</option><option v-for="o in pointOptions" :key="o.value" :value="o.value">{{ o.label }}</option></select>
         </li>
       </ol>
@@ -39,7 +39,7 @@
           <select :id="'rule-' + pair.id" v-model="answers[pair.id]"><option disabled value="">Select…</option><option v-for="o in pointOptions" :key="o.value" :value="o.value">{{ o.label }}</option></select>
         </li>
       </ol>
-      <p v-if="!dropdownsComplete" role="status">Please select an answer for every item. “I don’t know” is a valid answer.</p>
+      <p v-if="!dropdownsComplete" role="status">Thank you for answering all the questions.</p>
       <button :disabled="!dropdownsComplete || savingPage" @click="advance(3)">Next</button>
     </div>
 

@@ -86,7 +86,7 @@ async function run(id){
  assert.equal(summary.rule_single_blue,'no_effect');
  assert.equal(summary.rule_single_yellow,'dont_know');
  assert.equal(summary.rule_single_purple,'-4');
- assert.equal(summary.combination_meaning,'additional');
+ assert.equal(summary.combination_meaning, 'total');
  assert.equal(summary.condition_probe,config.conditionPrompts[id]);
  assert.equal(summary.condition_probe_after_dropdowns,true);
  assert.equal(rows.filter(r=>r.row_type==='questionnaire_page').length,2);

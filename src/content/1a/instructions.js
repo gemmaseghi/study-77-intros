@@ -142,6 +142,6 @@ export default [
             
 
           
-<p>After the practice rounds, you will have to select paths in two examples and explain why you think those paths are optimal. You will not receive feedback on those two examples.</p>`
+<p><strong>After the practice rounds, you will have to select paths in two examples and explain why you think those paths are optimal.</strong> You will not receive feedback on those two examples.</p>`
   },
 ];

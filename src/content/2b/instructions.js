@@ -3,7 +3,7 @@
 export default [
   { id: "page_1", title: "Welcome!",
     text: `
-            <p>Welcome! In this study, you will read the rules of a maze game and complete some practice examples and then answer a few questions.</p>
+            <p>Welcome! In this study, you will read the rules of a maze game, complete some practice examples and then answer a few questions.</p>
 
             <p>
               In each round, you will see a <strong>4 × 4 grid</strong>. 
@@ -139,6 +139,6 @@ export default [
             
 
           
-<p>After the practice rounds, you will have to select paths in two examples and explain why you think those paths are optimal. You will not receive feedback on those two examples.</p>`
+<p><strong>After the practice rounds, you will have to select paths in two examples and explain why you think those paths are optimal.</strong> You will not receive feedback on those two examples.</p>`
   },
 ];
