@@ -7,7 +7,7 @@
       <p>You will not receive feedback on these examples.</p>
       <div class="example-grid" :class="{ 'has-image': !!example.image }" :style="{ gridTemplateColumns: 'repeat(' + example.maze[0].length + ', 1fr)', aspectRatio: example.maze[0].length + ' / ' + example.maze.length }">
         <img v-if="example.image" :key="example.id + ':' + example.image" ref="exampleImage"
-          :src="example.image" :alt="example.imageAlt || 'Maze: select cells from green to yellow'"
+          :src="example.image" :alt="example.imageAlt || 'Maze: select cells from red to green'"
           class="maze-background" crossorigin="anonymous" @load="imageLoaded = true" @error="imageError = true" />
         <button v-for="cell in cells" :key="cell.key" type="button"
           :style="{ backgroundColor: example.image ? 'transparent' : palette[cell.colour] }" :aria-label="cell.label"
@@ -37,7 +37,7 @@ import { content } from './content';
 export default {
   name: 'FinalExamples',
   data() { return { examples: content.examples, exampleIndex: 0, stage: 'path', path: [], explanation: '', error: '', saving: false, imageLoaded: false, imageError: false,
-    defaultPrompt: 'Select the path you think earns the most points, from green to yellow. Then explain to the next players why this path is optimal.',
+    defaultPrompt: 'Select the path you think earns the most points, from red to green. Then explain why you think this path is optimal.',
     palette: { white: '#ffffff', green: '#66ff00', yellow: '#ffff00', blue: '#36b0ef', purple: '#c761e9', orange: '#ffa500', red: '#ee0b20' } }; },
   computed: {
     timingPhase() { return 'example_' + (this.exampleIndex + 1) + '_' + (this.imageReady ? this.stage : 'loading'); },
@@ -53,7 +53,7 @@ export default {
       this.error = '';
       if (this.complete || this.selected(r,c)) { this.error = 'Use Reset to change your path. You cannot revisit a cell.'; return; }
       const last = this.path[this.path.length-1];
-      if (!last && (r !== this.example.start[0] || c !== this.example.start[1])) { this.error = 'Start from green.'; return; }
+      if (!last && (r !== this.example.start[0] || c !== this.example.start[1])) { this.error = 'Start from red.'; return; }
       if (last && Math.abs(r-last[0])+Math.abs(c-last[1]) !== 1) { this.error = 'Select an adjacent cell.'; return; }
       this.path.push([r,c]);
       this.logEvent('cell_selected', { mode: 'example', example_id: this.example.id, row:r, col:c, colour:this.example.maze[r][c] });
