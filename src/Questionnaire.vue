@@ -10,7 +10,7 @@
     </div>
 
     <div v-if="step === 2" class="question dropdown-page">
-      <p>{{ dropdownIntroduction }}</p>
+      <p><strong>{{ dropdownIntroduction }}</strong></p>
       <ol class="rule-list">
         <li>
           <label for="rule-start">Start at the</label>
@@ -32,7 +32,6 @@
           <select :id="'rule-single-' + colour" v-model="answers['single_' + colour]"><option disabled value="">Select…</option><option v-for="o in pointOptions" :key="o.value" :value="o.value">{{ o.label }}</option></select>
         </li>
       </ol>
-      <p class="combination-introduction">{{ combinationIntroduction }}</p>
       <ol class="rule-list" :start="5 + singleColours.length">
         <li v-for="pair in combinationQuestions" :key="pair.id">
           <label :for="'rule-' + pair.id">{{ pair.label }}</label>

@@ -6,7 +6,7 @@ export const summaryPrompt =
   "Please summarize all the rules of the game in bullet points.";
 
 export const dropdownIntroduction =
-  "For each item below, select the answer that best reflects your understanding of the rules. Please select an answer for every item. “I don't know” is a valid answer.";
+  "For each item below, select the answer that best reflects your understanding of the rules.";
 
 // Colours available in the start/finish dropdowns.
 export const colours = [
@@ -37,9 +37,6 @@ export const combinationColours = [
 
 // Recorded in the data; this label is not displayed to participants.
 export const combinationMeaning = "total";
-
-export const combinationIntroduction =
-  "For each combination below, imagine taking a shortest path containing one cell of each of the two colours listed. What score would you get?";
 
 
 // Start and finish.
@@ -177,17 +174,17 @@ export const combinationQuestions = pairs.map(pair => ({
 // One open question for each experiment.
 export const conditionPrompts = {
   "1a":
-    "Thinking back to just after you read the instructions, before completing the practice or examples, what did you expect the missing rules to be about? Please describe what you expected and why.",
+    "Thinking back to just after you read the instructions, what did you expect the missing rules to be about? Please describe what you expected and why.",
 
   "1b":
-    "Thinking back to just after you read the instructions, before completing the practice or examples, did you expect the missing information to concern only the point values of the other colours, or did you also expect other kinds of rules to be missing? Please explain what you thought and why.",
+    "Thinking back to just after you read the instructions, did you expect the missing information to concern only the scores of the other colours, or did you also expect other kinds of rules to be missing? Please explain what you thought and why.",
 
   "2a":
-    "Thinking back to just after you read the instructions, before completing the practice or examples, what did you think about the colours whose point values were not mentioned? Did you think they were worth 0 points, were irrelevant to the game, or might be involved in rules that had not been explained? You may describe more than one possibility, or say that you had not thought about this. Please explain.",
+    "Thinking back to just after you read the instructions, what did you think about the colours whose scores were not mentioned? Did you think they were worth 0 points, were irrelevant to the game, or might be involved in rules that had not been explained? You may describe more than one possibility, or say that you didn't think about this. Please explain.",
 
   "2b":
-    "Thinking back to just after you read the instructions, before completing the practice or examples, did you think you had been given all the rules, or did you suspect that some rules had not been explained—for example, rules about combinations of colours? Please explain what you thought and why, or say if you had not thought about this.",
+    "Thinking back to just after you read the instructions, did you think you had been given all the rules, or did you suspect that some rules had not been explained (for example, rules about combinations of colours)? Please explain what you thought and why, or sayy that you didn't think about this.",
 
   "3":
-    "Thinking back to just after you read the instructions, before completing the practice or examples, did you think the rules you had been given were complete and correct, or did you suspect that some information might be missing, inaccurate, or misleading? Please explain what you thought and why, or say if you had not thought about this."
+    "Thinking back to just after you read the instructions, did you think the rules you had been given were complete and correct, or did you suspect that some information might be missing or inaccurate? Please explain what you thought and why, or say if you didn't think about this."
 };
