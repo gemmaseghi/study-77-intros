@@ -7,6 +7,6 @@ export default {
   completionUrl: 'https://app.prolific.com/submissions/complete?cc=CP20QS24',
   contactEmail: 'gemma.seghi@uni-tuebingen.de',
   // Either 'debug', 'directLink' or 'prolific'
-  mode,
+  mode: 'directLink',
   language: 'en'
 };
