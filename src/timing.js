@@ -27,6 +27,47 @@ export default {
     if (!magpie._instrumented) {
       magpie._instrumented = true;
 
+      // Ensure every outgoing result row has the same fields.
+      if (typeof magpie.getAllData === "function") {
+        const originalGetAllData = magpie.getAllData.bind(magpie);
+
+        magpie.getAllData = () => {
+          const rows = originalGetAllData();
+
+          if (
+            !Array.isArray(rows) ||
+            rows.length === 0 ||
+            rows.some(
+              row =>
+                row === null ||
+                typeof row !== "object" ||
+                Array.isArray(row)
+            )
+          ) {
+            throw new Error(
+              "Expected a non-empty array of result objects."
+            );
+          }
+
+          // Collect every field used anywhere in this submission.
+          const allKeys = [
+            ...new Set(
+              rows.flatMap(row => Object.keys(row))
+            )
+          ];
+
+          // Keep existing values; fill missing/undefined fields with NA.
+          return rows.map(row =>
+            Object.fromEntries(
+              allKeys.map(key => [
+                key,
+                row[key] === undefined ? "NA" : row[key]
+              ])
+            )
+          );
+        };
+      }
+
       const add = magpie.addTrialData.bind(magpie);
 
       magpie.addTrialData = data =>
