@@ -183,7 +183,7 @@ export const conditionPrompts = {
     "Thinking back to just after you read the instructions, what did you think about the colours whose scores were not mentioned? Did you think they were worth 0 points, were irrelevant to the game, or might be involved in rules that had not been explained? You may describe more than one possibility, or say that you didn't think about this. Please explain.",
 
   "2b":
-    "Thinking back to just after you read the instructions, did you think you had been given all the rules, or did you suspect that some rules had not been explained (for example, rules about combinations of colours)? Please explain what you thought and why, or sayy that you didn't think about this.",
+    "Thinking back to just after you read the instructions, did you think you had been given all the rules, or did you suspect that some rules had not been explained (for example, rules about combinations of colours)? Please explain what you thought and why, or say that you didn't think about this.",
 
   "3":
     "Thinking back to just after you read the instructions, did you think the rules you had been given were complete and correct, or did you suspect that some information might be missing or inaccurate? Please explain what you thought and why, or say if you didn't think about this."
