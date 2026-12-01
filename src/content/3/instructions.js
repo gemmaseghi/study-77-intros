@@ -90,7 +90,7 @@ export default [
 
             <p>
               Below, you can see two possible paths with 3 cells selected. Both paths are shortest paths, so neither receives an extra-cell penalty.
-              However, the <strong>first path contains no red, purple, or orange cells and thus earns 0 points</strong>.
+              However, the <strong>first path contains no yellow, purple, or orange cells and thus earns 0 points</strong>.
               The <strong>second one includes one orange cell and thus earns 2 points</strong>.
               The <strong>third one includes one purple cell and thus loses 2 points</strong>.
               The <strong>fourth one includes one yellow cell and thus loses 2 points</strong>.
